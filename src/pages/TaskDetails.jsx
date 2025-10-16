@@ -168,9 +168,9 @@ const TaskDetails = () => {
   // console.log("pendingTasks", pendingTasks);
 
   const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbzWDU77ND7kYIIf__m_v3hlFv74-lF68mgSMjb0OadKnNU4XJFr74zAqnDQG0FARtjd/exec";
-  const SHEET_ID = "1lE5TdGcbmwVcVqbx-jftPIdmoGgg1DApNn4t9jZvGN8";
-  const FOLDER_ID = "1KTGZSyhcps7Vv8unxJKTDR68PBGQtCfH";
+    "https://script.google.com/macros/s/AKfycbwPr215CqooS00cjSc7uNqY93ArKBy1q2PCE08Z7SzlzmFSQSv8c3aVgrsmqKCftHXjRA/exec";
+  const SHEET_ID = "1qHNPC9f1GcA8qJLfjjTP_5pMnzQeURxjYABkY1p9mbc";
+  const FOLDER_ID = "1jiOo3qWag7brYkOV_jYxBt-zm7a4tS7t";
 
   const fetchMachineRelatedTasks = async () => {
     setLoading(true);

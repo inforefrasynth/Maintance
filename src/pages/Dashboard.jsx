@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 import {
   BarChart,
@@ -36,9 +35,9 @@ const Dashboard = () => {
   const [sheetDate, setSheetData] = useState([]);
 
   const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbzWDU77ND7kYIIf__m_v3hlFv74-lF68mgSMjb0OadKnNU4XJFr74zAqnDQG0FARtjd/exec";
+    "https://script.google.com/macros/s/AKfycbwPr215CqooS00cjSc7uNqY93ArKBy1q2PCE08Z7SzlzmFSQSv8c3aVgrsmqKCftHXjRA/exec";
   const SHEET_NAME = "FormResponses";
-  const SHEET_Id = "1lE5TdGcbmwVcVqbx-jftPIdmoGgg1DApNn4t9jZvGN8";
+  const SHEET_Id = "1qHNPC9f1GcA8qJLfjjTP_5pMnzQeURxjYABkY1p9mbc";
 
   const [loaderSheetData, setLoaderSheetData] = useState(false);
   const [loadingTasks, setLoadingTasks] = useState(false);
@@ -58,7 +57,6 @@ const Dashboard = () => {
   const [userMachineData, setUserMachineData] = useState([]);
   const [allMachineData, setAllMachineData] = useState([]);
   const [loaderUserMachineData, setLoaderUserMachineData] = useState(false);
-
 
   // console.log("sheetData", sheetDate);
   console.log("repairCompletedTasks", repairCompletedTasks);
@@ -122,7 +120,6 @@ const Dashboard = () => {
         const formattedMaintenance = formatSheetData(maintenanceRes.data.table);
         const formattedRepair = formatSheetData(repairRes.data.table);
 
-
         // ✅ यहाँ filter logic लगाया है
         let filteredMaintenance = formattedMaintenance;
         let filteredRepair = formattedRepair;
@@ -140,7 +137,6 @@ const Dashboard = () => {
               task["Doer Name"]?.toString().trim().toLowerCase() === currentUserName
           );
         }
-
 
         setMaintenanceTasks(filteredMaintenance);
         setRepairTasks(filteredRepair);
@@ -288,8 +284,6 @@ const Dashboard = () => {
 
   const totalCost = totalMaintenanceCost; // Only maintenance cost to match the cards
 
-
-
  const fetchUserMachineData = async () => {
   console.log("=== fetchUserMachineData CALLED ===");
 
@@ -390,15 +384,11 @@ const Dashboard = () => {
   }
 };
 
-
   const getUniqueMachinesCount = (data) => {
     // Machine Name या Serial No से unique count कर सकते हैं
     const unique = new Set(data.map((item) => item["Serial No"] || item["Machine Name"]));
     return unique.size;
   };
-
-  
-
 
   useEffect(() => {
     console.log("User changed:", user);
@@ -410,23 +400,22 @@ const Dashboard = () => {
     }
   }, [user]);
 
-
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-2xl font-bold text-gray-800">Dashboard</h1>
-
       </div>
 
-      {/* Summary Stats for maintenance */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-6">
-        <div className="bg-white rounded-xl shadow p-6 flex items-start">
-          <div className="p-3 rounded-full bg-blue-100 mr-4">
-            <Wrench size={24} className="text-blue-600" />
+      {/* Summary Stats for maintenance - Reduced size and improved layout */}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <div className="bg-white rounded-lg shadow p-4 flex items-center">
+          <div className="p-2 rounded-full bg-blue-100 mr-3">
+            <Wrench size={20} className="text-blue-600" />
           </div>
           <div>
-            <p className="text-sm text-gray-500 font-medium">Total Machines</p>
-            <h3 className="text-2xl font-bold text-gray-800">
+            <p className="text-xs text-gray-500 font-medium">Total</p>
+            <p className="text-xs text-gray-500 font-medium">Machines</p>
+            <h3 className="text-xl font-bold text-gray-800">
               {user?.role === "admin"
                 ? getUniqueMachinesCount(allMachineData)
                 : getUniqueMachinesCount(userMachineData)}
@@ -438,15 +427,14 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow p-6 flex items-start">
-          <div className="p-3 rounded-full bg-indigo-100 mr-4">
-            <Calendar size={24} className="text-indigo-600" />
+        <div className="bg-white rounded-lg shadow p-4 flex items-center">
+          <div className="p-2 rounded-full bg-indigo-100 mr-3">
+            <Calendar size={20} className="text-indigo-600" />
           </div>
           <div>
-            <p className="text-sm text-gray-500 font-medium">
-              Total Tasks
-            </p>
-            <h3 className="text-2xl font-bold text-gray-800">
+            <p className="text-xs text-gray-500 font-medium">Total</p>
+            <p className="text-xs text-gray-500 font-medium">Tasks</p>
+            <h3 className="text-xl font-bold text-gray-800">
               {maintenanceTasks?.length}
             </h3>
             {/* <p className="text-xs text-amber-600 flex items-center mt-1">
@@ -456,15 +444,15 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow p-6 flex items-start">
-          <div className="p-3 rounded-full bg-green-100 mr-4">
-            <CheckCircle size={24} className="text-green-600" />
+        <div className="bg-white rounded-lg shadow p-4 flex items-center">
+          <div className="p-2 rounded-full bg-green-100 mr-3">
+            <CheckCircle size={20} className="text-green-600" />
           </div>
           <div>
-            <p className="text-sm text-gray-500 font-medium">
-              Total Tasks Complete
-            </p>
-            <h3 className="text-2xl font-bold text-gray-800">
+            <p className="text-xs text-gray-500 font-medium">Total</p>
+            <p className="text-xs text-gray-500 font-medium">Tasks</p>
+            <p className="text-xs text-gray-500 font-medium">Complete</p>
+            <h3 className="text-xl font-bold text-gray-800">
               {totalMaintenanceTasksCompleted}
             </h3>
             {/* <p className="text-xs text-green-600 flex items-center mt-1">
@@ -474,15 +462,15 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow p-6 flex items-start">
-          <div className="p-3 rounded-full bg-amber-100 mr-4">
-            <Clock size={24} className="text-amber-600" />
+        <div className="bg-white rounded-lg shadow p-4 flex items-center">
+          <div className="p-2 rounded-full bg-amber-100 mr-3">
+            <Clock size={20} className="text-amber-600" />
           </div>
           <div>
-            <p className="text-sm text-gray-500 font-medium">
-              Total Tasks Pending
-            </p>
-            <h3 className="text-2xl font-bold text-gray-800">
+            <p className="text-xs text-gray-500 font-medium">Total</p>
+            <p className="text-xs text-gray-500 font-medium">Tasks</p>
+            <p className="text-xs text-gray-500 font-medium">Pending</p>
+            <h3 className="text-xl font-bold text-gray-800">
               {maintenanceTasks.length - totalMaintenanceTasksCompleted}
             </h3>
             {/* <p className="text-xs text-amber-600 flex items-center mt-1">
@@ -492,15 +480,15 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow p-6 flex items-start">
-          <div className="p-3 rounded-full bg-red-100 mr-4">
-            <AlertTriangle size={24} className="text-red-600" />
+        <div className="bg-white rounded-lg shadow p-4 flex items-center">
+          <div className="p-2 rounded-full bg-red-100 mr-3">
+            <AlertTriangle size={20} className="text-red-600" />
           </div>
           <div>
-            <p className="text-sm text-gray-500 font-medium">
-              Total Tasks Overdue
-            </p>
-            <h3 className="text-2xl font-bold text-gray-800">
+            <p className="text-xs text-gray-500 font-medium">Total</p>
+            <p className="text-xs text-gray-500 font-medium">Tasks</p>
+            <p className="text-xs text-gray-500 font-medium">Overdue</p>
+            <h3 className="text-xl font-bold text-gray-800">
               {totalMaintenanceTasksOverdue}
             </h3>
             {/* <p className="text-xs text-red-600 flex items-center mt-1">
@@ -510,23 +498,21 @@ const Dashboard = () => {
           </div>
         </div>
 
-        <div className="bg-white rounded-xl shadow p-6 flex items-start w-full max-w-full">
-          <div className="p-3 rounded-full bg-purple-100 mr-4 flex-shrink-0">
-            <DollarSign size={24} className="text-purple-600" />
+        <div className="bg-white rounded-lg shadow p-4 flex items-center">
+          <div className="p-2 rounded-full bg-purple-100 mr-3 flex-shrink-0">
+            <DollarSign size={20} className="text-purple-600" />
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm text-gray-500 font-medium">Total Cost</p>
-            <h3 className="font-bold text-gray-800 text-[clamp(1rem,5vw,2rem)] leading-snug">
-              ₹{totalCost.toLocaleString()}
-            </h3>
+            <p className="text-xs text-gray-500 font-medium">Total</p>
+            <p className="text-xs text-gray-500 font-medium">Cost</p>
+            <div className="mt-1">
+              <h3 className="text-lg font-bold text-gray-800 leading-tight">
+                ₹{totalCost.toLocaleString()}
+              </h3>
+            </div>
           </div>
         </div>
-
       </div>
-
-
-
-
 
       {/* Charts */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">

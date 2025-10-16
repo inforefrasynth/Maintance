@@ -39,8 +39,8 @@ const Tasks = () => {
   const tableContainerRef = useRef(null);
 
   const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbzWDU77ND7kYIIf__m_v3hlFv74-lF68mgSMjb0OadKnNU4XJFr74zAqnDQG0FARtjd/exec";
-  const SHEET_Id = "1lE5TdGcbmwVcVqbx-jftPIdmoGgg1DApNn4t9jZvGN8";
+    "https://script.google.com/macros/s/AKfycbwPr215CqooS00cjSc7uNqY93ArKBy1q2PCE08Z7SzlzmFSQSv8c3aVgrsmqKCftHXjRA/exec";
+  const SHEET_Id = "1qHNPC9f1GcA8qJLfjjTP_5pMnzQeURxjYABkY1p9mbc";
 
   // Fetch tasks function moved outside useEffect
   const fetchTasks = async (page = 1, isLoadMore = false) => {

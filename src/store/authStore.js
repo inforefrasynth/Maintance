@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 const BACKEND_URL =
-  "https://script.google.com/macros/s/AKfycbzWDU77ND7kYIIf__m_v3hlFv74-lF68mgSMjb0OadKnNU4XJFr74zAqnDQG0FARtjd/exec";
+  "https://script.google.com/macros/s/AKfycbwPr215CqooS00cjSc7uNqY93ArKBy1q2PCE08Z7SzlzmFSQSv8c3aVgrsmqKCftHXjRA/exec";
 
 const useAuthStore = create(
   persist(

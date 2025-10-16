@@ -63,13 +63,13 @@ function AssignTask() {
 
   // Maintenance script and sheet details
   const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbzWDU77ND7kYIIf__m_v3hlFv74-lF68mgSMjb0OadKnNU4XJFr74zAqnDQG0FARtjd/exec";
-  const SHEET_Id = "1lE5TdGcbmwVcVqbx-jftPIdmoGgg1DApNn4t9jZvGN8";
-  const FOLDER_ID = "1nOQjTXrpn5wLOaOjn_J8u8mspFLkd3l0"; // Added folder ID for repair images
+    "https://script.google.com/macros/s/AKfycbwPr215CqooS00cjSc7uNqY93ArKBy1q2PCE08Z7SzlzmFSQSv8c3aVgrsmqKCftHXjRA/exec";
+  const SHEET_Id = "1qHNPC9f1GcA8qJLfjjTP_5pMnzQeURxjYABkY1p9mbc";
+  const FOLDER_ID = "1jiOo3qWag7brYkOV_jYxBt-zm7a4tS7t"; // Added folder ID for repair images
 
   // Repair script and sheet details
-  const REPAIR_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0ofs6yopMfqLgA3V33EHh44kXR_rrqrf1hUKARLToPPhEtYhCIgt4ZOEktAVwgc1PIQ/exec";
-  const REPAIR_SHEET_ID = "1NdI3kxXlyPdflmWr3Da53Dt9YHGRVRylm3naJLNWNHE";
+  const REPAIR_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxEiuVVQLhUEAUehvjkRxfjTJ2x6Q_wiQQ2yzGvf5aOm2Dm4ZLX6bMvQkrc9M34om-o/exec";
+  const REPAIR_SHEET_ID = "1Gi6EVJ6ATYOmVPJDm-flLM3tuZazsqt11f9dhwUqrVQ";
 
 
   // Fetch working days calendar data
@@ -482,7 +482,7 @@ function AssignTask() {
   const fetchWorkingDays = async () => {
     try {
       const SCRIPT_URL =
-        "https://script.google.com/macros/s/AKfycbzWDU77ND7kYIIf__m_v3hlFv74-lF68mgSMjb0OadKnNU4XJFr74zAqnDQG0FARtjd/exec";
+        "https://script.google.com/macros/s/AKfycbwPr215CqooS00cjSc7uNqY93ArKBy1q2PCE08Z7SzlzmFSQSv8c3aVgrsmqKCftHXjRA/exec";
       const SHEET_NAME = "Working Day Calendar";
 
       const response = await fetch(

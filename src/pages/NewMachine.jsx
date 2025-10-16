@@ -12,10 +12,10 @@ import toast from "react-hot-toast";
 
 const NewMachine = () => {
   const SCRIPT_URL =
-    "https://script.google.com/macros/s/AKfycbzWDU77ND7kYIIf__m_v3hlFv74-lF68mgSMjb0OadKnNU4XJFr74zAqnDQG0FARtjd/exec";
+    "https://script.google.com/macros/s/AKfycbwPr215CqooS00cjSc7uNqY93ArKBy1q2PCE08Z7SzlzmFSQSv8c3aVgrsmqKCftHXjRA/exec";
   const SHEET_NAME = "FormResponses";
-  const SHEET_Id = "1lE5TdGcbmwVcVqbx-jftPIdmoGgg1DApNn4t9jZvGN8";
-  const FOLDER_ID = "1y8wxBdohWFvgb6_X_boxFEsPpAtTIvGn";
+  const SHEET_Id = "1qHNPC9f1GcA8qJLfjjTP_5pMnzQeURxjYABkY1p9mbc";
+  const FOLDER_ID = "1jiOo3qWag7brYkOV_jYxBt-zm7a4tS7t";
 
   const [formValues, setFormValues] = useState({
     serialNumber: "",
